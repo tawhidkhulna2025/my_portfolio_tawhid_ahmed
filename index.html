@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tawhid | Lead Generation Expert</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .gradient-bg { background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%); }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <header class="gradient-bg text-white py-16 text-center">
+        <h1 class="text-4xl font-bold">তৌহিদ আহমেদ</h1>
+        <p class="text-xl mt-2 opacity-90">লিড জেনারেশন ও ডিজিটাল মার্কেটিং এক্সপার্ট</p>
+    </header>
+    <div class="container mx-auto px-6 py-12">
+        <h2 class="text-3xl font-bold text-center mb-10 text-blue-900">আমার কাজের স্যাম্পল</h2>
+        <div id="portfolio-list" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            </div>
+    </div>
+    <script>
+        const sheetId = '1lCEVLLctem4SyYQejaZnGlbN4-CK47ZSQqD5r1R03p4';
+        const url = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:json`;
+        fetch(url).then(res => res.text()).then(data => {
+            const json = JSON.parse(data.substr(47).slice(0, -2));
+            const container = document.getElementById('portfolio-list');
+            json.table.rows.forEach((row, i) => {
+                if(i === 0) return;
+                container.innerHTML += `
+                    <div class="bg-white p-6 rounded-lg shadow-lg border-t-4 border-blue-500">
+                        <h3 class="font-bold text-xl">${row.c[0] ? row.c[0].v : ''}</h3>
+                        <p class="text-gray-600 mt-2">${row.c[1] ? row.c[1].v : ''}</p>
+                        <span class="inline-block mt-4 text-xs font-bold text-blue-600">${row.c[2] ? row.c[2].v : ''}</span>
+                    </div>`;
+            });
+        });
+    </script>
+</body>
+</html>
